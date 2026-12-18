@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Машинка</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    /* Небо, трава и дорога — всё на фоне body, без лишних элементов */
+    body {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(#333, #333) bottom 40px left 0 / 100% 60px no-repeat, /* дорога */
+        linear-gradient(#4caf50, #4caf50) bottom 0 left 0 / 100% 100px no-repeat, /* трава */
+        linear-gradient(#87ceeb, #e0f4ff);                                      /* небо */
+    }
+
+    /* Солнце */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 40px;
+      right: 80px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #ffd93b;
+      box-shadow: 0 0 40px #ffd93b;
+    }
+
+    /* Машинка: ширина 200px. Фара нарисована фоном самой машины */
+    .car {
+      position: absolute;
+      bottom: 75px;
+      left: -200px;               /* стартует за левым краем экрана */
+      width: 200px;
+      height: 50px;
+      background:
+        radial-gradient(circle at right 12px top 18px, #fff3a0 6px, transparent 7px),
+        #e63946;
+      border-radius: 12px 12px 6px 6px;
+      animation: drive 4s ease-out forwards;
+    }
+
+    /* Кабина с окном */
+    .car i {
+      position: absolute;
+      top: -34px;
+      left: 45px;
+      width: 105px;
+      height: 36px;
+      background: #bde0fe;
+      border: 6px solid #e63946;
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+    }
+
+    /* Колёса: каждое — отдельный псевдоэлемент, крутится вокруг своего центра.
+       Спица (полоска) нужна, чтобы вращение было видно */
+    .car::before,
+    .car::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, transparent 42%, #999 42%, #999 58%, transparent 58%), #111;
+      border: 4px solid #999;
+      animation: spin 4s ease-out forwards; /* столько же, сколько едет машина */
+    }
+    .car::before { left: 28px; }
+    .car::after  { left: 128px; }
+
+    /* Выезд слева и остановка за 50px до правого края:
+       левый край машины = -200px, значит надо проехать 100vw - 50px */
+    @keyframes drive {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(100vw - 50px)); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(1800deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="car"><i></i></div>
+</body>
+</html>
